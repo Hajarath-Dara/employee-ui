@@ -1,0 +1,74 @@
+<div class="card-container">
+<mat-card class="employee-card">
+  <h2>Employee Registration</h2>
+
+  <form [formGroup]="employeeForm" (ngSubmit)="onSubmit(isAdd)">
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Employee ID</mat-label>
+      <input matInput type="number" formControlName="EmployeeID" placeholder="Enter Employee ID">
+      <mat-error *ngIf="employeeForm.get('EmployeeID')?.hasError('required')">
+        Employee ID is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Employee Name</mat-label>
+      <input matInput formControlName="EmployeeName" placeholder="Enter Employee Name">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Address</mat-label>
+      <textarea matInput formControlName="Address" placeholder="Enter Address"></textarea>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Department</mat-label>
+      <mat-select formControlName="Department">
+        <mat-option *ngFor="let dept of departments" [value]="dept.departmentID">{{ dept.departmentName }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <label>Gender:</label>
+    <mat-radio-group formControlName="Gender" class="radio-group">
+      <mat-radio-button value="Male">Male</mat-radio-button>
+      <mat-radio-button value="Female">Female</mat-radio-button>
+      <mat-radio-button value="Other">Other</mat-radio-button>
+    </mat-radio-group>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Country</mat-label>
+      <mat-select formControlName="Country" (selectionChange)="onCountryChange($event)">
+        <mat-option *ngFor="let ctr of country" [value]="ctr.countryID">{{ ctr.countryName }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>State</mat-label>
+      <mat-select formControlName="State" (selectionChange)="onStateChange($event)">
+        <mat-option *ngFor="let st of state" [value]="st.stateID">{{ st.stateName }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>City</mat-label>
+      <mat-select formControlName="City" >
+        <mat-option *ngFor="let ct of city" [value]="ct.cityID">{{ ct.cityName  }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-checkbox formControlName="IsActive">Is Active</mat-checkbox>
+
+    <div class="btn-container">
+      <button mat-raised-button color="primary" type="submit">Save</button>
+      <button mat-raised-button color="warn" type="reset">Clear</button>
+    </div>
+
+  </form>
+</mat-card>
+<div class="list-card"><app-employee-list (employeeData)="populateForm($event)"></app-employee-list></div>
+</div>
+
+
+ 
+

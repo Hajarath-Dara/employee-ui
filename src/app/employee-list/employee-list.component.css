@@ -1,0 +1,4 @@
+table.mat-table th,
+table.mat-table td {
+  padding-right: 20px !important;
+}

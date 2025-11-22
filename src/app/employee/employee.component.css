@@ -1,0 +1,53 @@
+.card-container {
+  display: flex;
+  gap: 20px;        /* space between cards */
+  align-items: flex-start;
+}
+.employee-card, .list-card {
+  width: 50%;        /* two equal columns */
+}
+/* .employee-card {
+  padding: 20px;
+} */
+
+.list-card {
+  padding: 20px;
+}
+.employee-card {
+  max-width: 400px;        /* 🧱 Reduced width from 600px to 400px */
+  margin: 20px auto;       /* Center the card */
+  padding: 15px 20px;      /* Less padding */
+  border-radius: 10px;
+  margin-left: 70px;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 0px;     /* Reduced field spacing */
+}
+
+.radio-group {
+  display: flex;
+  gap: 10px;               /* Smaller gap */
+  margin-bottom: 0px;
+}
+
+.btn-container {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0px;
+}
+
+mat-form-field {
+  font-size: 13px;         /* Smaller font for inputs */
+}
+
+mat-label, input, textarea, mat-select {
+  font-size: 13px;
+}
+
+button {
+  font-size: 13px;
+  padding: 4px 12px;       /* Smaller button size */
+}
+
